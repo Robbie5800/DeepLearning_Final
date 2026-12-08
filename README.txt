@@ -148,7 +148,7 @@ A GPU runtime is recommended for model training. A CPU runtime is sufficient for
 Clone the repository:
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/Robbie5800/DeepLearning_Final.git
 cd banking77-intent-classification
 ```
 
