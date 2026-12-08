@@ -1,12 +1,12 @@
-# Quantifying the Efficiency-Accuracy Trade-off in Constrained Intent Classification
+Quantifying the Efficiency-Accuracy Trade-off in Constrained Intent Classification
 
-## Overview
+Overview
 
 This project investigates the trade-off between classification performance and computational efficiency in natural language processing. Specifically, it compares a lightweight multilayer perceptron (MLP) using TF-IDF features against DistilBERT, a pretrained transformer architecture, on the Banking77 intent classification dataset.
 
 The objective is to determine whether a simpler neural network can provide competitive classification performance while reducing computational requirements, particularly when labeled training data is limited.
 
-## Dataset
+Dataset
 
 This project uses the [Banking77 dataset](https://huggingface.co/datasets/PolyAI/banking77), introduced by Casanueva et al. (2020).
 
@@ -22,9 +22,9 @@ The original training dataset was divided using stratified sampling. The officia
 
 Normalized text overlap checks found no overlap between the training, validation and test sets.
 
-## Models
+Models
 
-### TF-IDF Multilayer Perceptron
+TF-IDF Multilayer Perceptron
 
 - Word-level TF-IDF: unigrams and bigrams
 - Character-level TF-IDF: 3–5 character n-grams
@@ -40,7 +40,7 @@ Normalized text overlap checks found no overlap between the training, validation
 - Early stopping patience: 3
 - Trainable parameters: 8,233,037
 
-### DistilBERT
+DistilBERT
 
 - Pretrained checkpoint: distilbert/distilbert-base-uncased
 - Transformer layers: 6
@@ -53,7 +53,7 @@ Normalized text overlap checks found no overlap between the training, validation
 - Primary training budget: 3 epochs
 - Trainable parameters: 67,012,685
 
-## Experimental Design
+Experimental Design
 
 Both architectures were evaluated under two training data conditions:
 
@@ -66,9 +66,9 @@ Two hyperparameter configurations were evaluated for each architecture using the
 
 A total of 12 primary experiments, four hyperparameter tuning runs and two supplementary extended-training experiments were conducted.
 
-## Results
+Results
 
-### Classification Performance
+Classification Performance
 
 Results represent the mean across three independent training seeds.
 
@@ -79,7 +79,7 @@ Results represent the mean across three independent training seeds.
 | MLP | 100% | 0.90776 | 0.90736 | 0.00136 |
 | DistilBERT | 100% | 0.81527 | 0.82825 | 0.00662 |
 
-### Computational Efficiency
+Computational Efficiency
 
 | Model | Training Data | CPU Time (ms/query) | Training Time (s) |
 |---|---:|---:|---:|
@@ -97,7 +97,7 @@ Under the primary experimental conditions, the MLP achieved:
 - Higher test Macro-F1 in both training data conditions.
 - Lower variability across training seeds.
 
-### Statistical Analysis
+Statistical Analysis
 
 Stratified bootstrap resampling was performed using 2,000 iterations to estimate 95% confidence intervals.
 
@@ -108,7 +108,7 @@ Stratified bootstrap resampling was performed using 2,000 iterations to estimate
 
 Both paired confidence intervals exclude zero, providing evidence of an MLP performance advantage under the evaluated training configurations, conditional on the trained models.
 
-### Extended Training Analysis
+Extended Training Analysis
 
 An additional experiment investigated the effect of increasing DistilBERT's training budget from 3 to 15 epochs.
 
@@ -123,7 +123,7 @@ Extended training substantially improved DistilBERT's performance, suggesting th
 
 These results are supplementary and are not included in the primary test performance comparison.
 
-## Repository Structure
+Repository Structure
 
 | File | Description |
 |---|---|
@@ -137,9 +137,9 @@ These results are supplementary and are not included in the primary test perform
 | results/ | Experimental metrics, predictions and training histories |
 | figures/ | Generated figures |
 
-## Reproduction Instructions
+Reproduction Instructions
 
-### Environment
+Environment
 
 The experiments were developed and executed using Google Colab and PyTorch.
 
@@ -158,7 +158,7 @@ Install the dependencies:
 pip install -r requirements.txt
 ```
 
-### Execution
+Execution
 
 Open the notebooks in Google Colab and mount Google Drive when prompted.
 
@@ -184,7 +184,7 @@ The dataset and pretrained model revisions are recorded in the project configura
 
 Exact numerical reproducibility may vary across hardware and software environments.
 
-## Limitations
+Limitations
 
 - Evaluation is limited to a single English-language banking intent classification dataset.
 - Only three training seeds were evaluated per primary experimental condition.
@@ -194,7 +194,7 @@ Exact numerical reproducibility may vary across hardware and software environmen
 - CPU hardware equivalence across Colab sessions was not verified.
 - Inference measurements represent amortized batched inference rather than individual request latency.
 
-## Conclusion
+Conclusion
 
 Under the original experimental configurations, the TF-IDF MLP achieved higher classification performance while requiring substantially fewer parameters and lower observed CPU inference time.
 
@@ -206,7 +206,7 @@ Generative AI tools, including ChatGPT and Gemini, were used to assist with proj
 
 AI-assisted experimental decisions and generated implementations should be reviewed and validated against the actual code and experimental outputs.
 
-## References
+References
 
 Casanueva, I., Temčinas, T., Gerz, D., Henderson, M., & Vulić, I. (2020). Efficient Intent Detection with Dual Sentence Encoders.
 
